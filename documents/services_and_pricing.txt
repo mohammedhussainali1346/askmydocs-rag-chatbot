@@ -1,0 +1,16 @@
+NexaCore Services and Pricing Guide
+
+Workflow Automation
+NexaCore builds workflow automations that reduce repetitive manual work. A typical automation project begins with a discovery session and a written scope of work.
+
+Data Dashboard Development
+Dashboard projects include a requirements workshop, dashboard design, and one review round. Customers receive access instructions when the dashboard is ready.
+
+AI Readiness Training
+AI readiness training is delivered as a half-day online workshop for up to 20 participants. The workshop covers practical use cases, data safety, and responsible adoption.
+
+Project Delivery
+After the customer approves the scope of work, NexaCore aims to schedule the project kickoff within five business days. The project team sends a progress update once each week.
+
+Billing
+Invoices are issued at the milestones stated in the signed scope of work. Billing questions should be sent to billing@nexacore.example.

@@ -1,0 +1,13 @@
+NexaCore Data Security Policy
+
+Customer Data
+NexaCore uses customer information only to deliver the agreed services and provide support. Access to customer data is limited to authorised team members who need it for their work.
+
+Security Incidents
+Employees must report suspected security incidents without delay. Customers who believe their account has been compromised should contact support@nexacore.example with URGENT in the email subject line.
+
+Remote Work
+When working remotely, employees must use company-approved devices and protect confidential information. Public Wi-Fi must not be used for confidential company work unless a company-approved secure connection is active.
+
+Data Requests
+Questions about privacy or requests related to personal data should be sent to privacy@nexacore.example.
