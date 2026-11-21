@@ -1,0 +1,69 @@
+RAG COMPANY FAQ CHATBOT - CODE EXPLANATION
+
+1. DOCUMENT LOADING
+The notebook imports Path and LangChain document loaders. Path works with folders and file paths. PyPDFLoader reads PDFs, Docx2txtLoader reads DOCX files, and TextLoader reads TXT files. Each loaded document is stored as a LangChain Document, containing page_content and metadata.
+
+DOCUMENTS_FOLDER = Path("documents") identifies the folder containing the company documents.
+
+The ocr_pdf_page function converts an individual PDF page into an image and uses Tesseract OCR to extract text. This supports scanned PDFs that have no selectable text.
+
+The load_pdf_with_ocr_fallback function first tries normal PDF extraction. If the result is too short, it uses OCR. It also saves metadata including filename, page number, file path, document type, and extraction method.
+
+The add_metadata function applies the same consistent metadata format to DOCX and TXT documents.
+
+The load_documents function searches the documents folder and nested folders, detects each supported file type, selects the correct loader, and skips unsupported file types without stopping the program.
+
+2. TEXT CLEANING
+The clean_text function removes unnecessary spaces at the beginning and end, converts repeated spaces and tabs into one space, and limits repeated blank lines. 
+This creates consistent text before chunking.
+
+The line document.page_content = cleaned_text replaces the original extracted text with the cleaned text.
+
+3. TEXT CHUNKING
+RecursiveCharacterTextSplitter divides documents into chunks of up to 500 characters. 
+It uses a 50-character overlap, so nearby chunks share some text. 
+This prevents important context from being cut off at chunk boundaries.
+
+split_documents(documents) produces smaller LangChain Document objects while preserving the original metadata.
+
+4. EMBEDDING MODEL
+SentenceTransformer("all-MiniLM-L6-v2") loads the embedding model. 
+This model converts text into numerical vectors that represent semantic meaning.
+
+5. CHUNK EMBEDDINGS
+chunk_texts extracts page_content from every chunk. 
+embeddings_model.encode(chunk_texts) converts every chunk into an embedding vector. 
+Each vector contains 384 numerical values.
+
+6. API KEY SETUP
+load_dotenv loads the Groq API key from a separate .env.txt file. 
+This avoids storing the secret key directly in notebook code.
+
+os.getenv("GROQ_API_KEY") reads the key, and Groq(api_key=api_key) creates the client that communicates with the LLM.
+
+7. CHROMADB VECTOR DATABASE
+chromadb.Client starts ChromaDB. get_or_create_collection opens or creates the Company_FAQ_Chatbot collection.
+
+collection.upsert 
+stores each chunk's ID, text, embedding vector, and metadata. 
+Upsert means the notebook can be run again without creating duplicate records.
+
+8. RETRIEVAL
+The retrieve function accepts a user question. It converts the question into an embedding with the same embedding model used for document chunks.
+
+collection.query searches ChromaDB for the most relevant chunks and returns their text and metadata, including source filenames.
+
+9. ANSWER GENERATION
+The get_answer function retrieves the top relevant chunks, combines them into context, and includes the filename with each chunk.
+
+The system prompt instructs the LLM to answer only from supplied context, return "I don't know." when information is missing, and provide the supporting filename.
+
+The Groq chat completion call sends the context and question to the LLM. If the answer is "I don't know.", the function returns an empty source list so users are not shown a misleading citation.
+
+10. TESTING
+The test_questions list contains 20 questions: 15 answerable questions and 5 unanswerable questions.
+
+The for loop sends every question to the chatbot and prints its answer and source citation. This verifies that the chatbot provides grounded answers and correctly uses the unknown-answer fallback.
+
+PROJECT RESULT
+The completed backend performs document loading, cleaning, chunking, embeddings, ChromaDB storage, semantic retrieval, Groq answer generation, source citations, unknown-answer fallback, and 20-question testing.
